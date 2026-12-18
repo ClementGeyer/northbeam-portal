@@ -3,7 +3,7 @@
   inset: 0;
   z-index: 100;
   background: rgba(15, 23, 42, 0.42);
-  animation: fadeIn 0.12s ease-out;
+  animation: fadeIn 150ms ease;
 }
 
 .wrap {
@@ -28,7 +28,7 @@
   box-shadow: var(--shadow-modal);
   overflow: hidden;
   pointer-events: auto;
-  animation: popIn 0.16s ease-out;
+  animation: popIn 150ms ease;
 }
 
 .palette:focus {
@@ -41,6 +41,10 @@
   gap: 10px;
   padding: 0 14px;
   border-bottom: 1px solid var(--border-hairline);
+}
+
+.searchRow:focus-within {
+  box-shadow: inset 0 -2px 0 var(--accent-cobalt);
 }
 
 .searchIcon {
@@ -107,13 +111,14 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 42px;
+  min-height: 44px;
   padding: 8px 10px;
   border-radius: var(--radius-sm);
   color: var(--ink-secondary);
   font-size: 14px;
   cursor: pointer;
   user-select: none;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
 .option[aria-selected="true"] {
@@ -131,6 +136,10 @@
   border-radius: var(--radius-sm);
   background: var(--bg-page);
   color: var(--ink-muted);
+}
+
+.option[aria-selected="true"] .optionHint {
+  color: var(--ink-secondary);
 }
 
 .option[aria-selected="true"] .optionIcon {

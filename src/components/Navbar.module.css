@@ -49,13 +49,13 @@
 .navLink {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 14px;
   border-radius: var(--radius-sm);
   font-size: 15px;
   font-weight: 500;
   color: var(--ink-secondary);
-  transition: color 0.15s ease, background-color 0.15s ease;
+  transition: color 150ms ease, background-color 150ms ease;
 }
 
 .navLink:hover {
@@ -82,7 +82,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 16px;
   border-radius: var(--radius-sm);
   background: var(--accent-cobalt);
@@ -91,7 +91,7 @@
   font-weight: 600;
   white-space: nowrap;
   box-shadow: var(--shadow-card);
-  transition: background-color 0.15s ease;
+  transition: background-color 150ms ease;
 }
 
 .cta:hover {
@@ -144,7 +144,7 @@
   }
 
   .mobileMenuOpen {
-    animation: slideDown 0.18s ease-out;
+    animation: slideDown 150ms ease;
   }
 }
 
