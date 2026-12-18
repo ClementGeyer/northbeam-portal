@@ -152,11 +152,10 @@ function InvoiceDrawer({ invoice, onClose }: { invoice: Invoice; onClose: () => 
 }
 
 export default function InvoicesView() {
-  const { invoices, invoiceFilter, setInvoiceFilter } = usePortal();
+  const { invoices, invoiceFilter, setInvoiceFilter, selectedInvoiceId: selectedId, setSelectedInvoice } = usePortal();
   const [sort, setSort] = useState<SortKey>("due");
   const [query, setQuery] = useState("");
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const closeDrawer = useCallback(() => setSelectedId(null), []);
+  const closeDrawer = useCallback(() => setSelectedInvoice(null), [setSelectedInvoice]);
 
   const sumFor = (status?: InvoiceStatus) =>
     invoices.filter((i) => !status || i.status === status).reduce((sum, i) => sum + i.total, 0);
@@ -262,14 +261,14 @@ export default function InvoicesView() {
             </thead>
             <tbody>
               {visible.map((invoice) => (
-                <tr key={invoice.id} className={styles.row} onClick={() => setSelectedId(invoice.id)}>
+                <tr key={invoice.id} className={styles.row} onClick={() => setSelectedInvoice(invoice.id)}>
                   <td data-col="number">
                     <button
                       type="button"
                       className={styles.rowButton}
                       onClick={(event) => {
                         event.stopPropagation();
-                        setSelectedId(invoice.id);
+                        setSelectedInvoice(invoice.id);
                       }}
                       aria-haspopup="dialog"
                     >

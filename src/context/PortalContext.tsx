@@ -56,6 +56,8 @@ export interface PortalState {
   activeTab: PortalTab;
   invoiceFilter: InvoiceFilter;
   fileFilter: FileFilter;
+  /** Invoice whose detail drawer is open (Invoices tab only). */
+  selectedInvoiceId: string | null;
   toast: Toast | null;
 }
 
@@ -67,6 +69,7 @@ type Action =
   | { type: "setActiveTab"; tab: PortalTab }
   | { type: "setInvoiceFilter"; filter: InvoiceFilter }
   | { type: "setFileFilter"; filter: FileFilter }
+  | { type: "setSelectedInvoice"; id: string | null }
   | { type: "showToast"; toast: Toast }
   | { type: "dismissToast"; id?: number }
   | { type: "reset" };
@@ -83,6 +86,7 @@ export function createInitialPortalState(): PortalState {
     activeTab: "timeline",
     invoiceFilter: "All",
     fileFilter: "All",
+    selectedInvoiceId: null,
     toast: null,
   };
 }
@@ -122,11 +126,15 @@ function portalReducer(state: PortalState, action: Action): PortalState {
         ),
       };
     case "setActiveTab":
-      return { ...state, activeTab: action.tab };
+      if (state.activeTab === action.tab) return state;
+      // Leaving a tab closes any drawer that belonged to it.
+      return { ...state, activeTab: action.tab, selectedInvoiceId: null };
     case "setInvoiceFilter":
       return { ...state, invoiceFilter: action.filter };
     case "setFileFilter":
       return { ...state, fileFilter: action.filter };
+    case "setSelectedInvoice":
+      return { ...state, selectedInvoiceId: action.id };
     case "showToast":
       return { ...state, toast: action.toast };
     case "dismissToast":
@@ -153,6 +161,8 @@ export interface PortalActions {
   setActiveTab: (tab: PortalTab) => void;
   setInvoiceFilter: (filter: InvoiceFilter) => void;
   setFileFilter: (filter: FileFilter) => void;
+  /** Opens (or closes, with `null`) the invoice detail drawer. Switches to the Invoices tab when opening. */
+  setSelectedInvoice: (id: string | null) => void;
   showToast: (message: string, tone?: ToastTone) => void;
   dismissToast: () => void;
   resetDemo: () => void;
@@ -246,6 +256,10 @@ export function PortalProvider({ children }: { children: ReactNode }) {
       setActiveTab: (tab) => dispatch({ type: "setActiveTab", tab }),
       setInvoiceFilter: (filter) => dispatch({ type: "setInvoiceFilter", filter }),
       setFileFilter: (filter) => dispatch({ type: "setFileFilter", filter }),
+      setSelectedInvoice: (id) => {
+        if (id) dispatch({ type: "setActiveTab", tab: "invoices" });
+        dispatch({ type: "setSelectedInvoice", id });
+      },
       showToast,
       dismissToast: () => dispatch({ type: "dismissToast" }),
       resetDemo: () => {

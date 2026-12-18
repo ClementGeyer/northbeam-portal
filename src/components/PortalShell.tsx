@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, type KeyboardEvent, type ReactElement } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactElement } from "react";
 import { portalTabs, usePortal, type PortalTab } from "@/context/PortalContext";
 import { engagement, phases } from "@/data/portalData";
 import ApprovalsView from "./ApprovalsView";
+import CommandPalette from "./CommandPalette";
 import FilesView from "./FilesView";
 import InvoicesView from "./InvoicesView";
 import TimelineView from "./TimelineView";
@@ -38,15 +39,29 @@ const currentPhase = phases.find((p) => p.id === engagement.currentPhase);
 const tabId = (tab: PortalTab) => `portal-tab-${tab}`;
 const panelId = (tab: PortalTab) => `portal-panel-${tab}`;
 
-export interface PortalShellProps {
-  /** Opens the command palette. Wired up in a later iteration. */
-  onOpenCommandPalette?: () => void;
-}
-
-export default function PortalShell({ onOpenCommandPalette }: PortalShellProps) {
+export default function PortalShell() {
   const portal = usePortal();
-  const { activeTab, setActiveTab, deliverables, invoices, milestones, toast, dismissToast, showToast } = portal;
+  const { activeTab, setActiveTab, deliverables, invoices, milestones, toast, dismissToast } = portal;
   const tabRefs = useRef<Partial<Record<PortalTab, HTMLButtonElement | null>>>({});
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const closePalette = useCallback(() => setPaletteOpen(false), []);
+
+  // Global Cmd+K / Ctrl+K shortcut while the demo workspace is mounted.
+  useEffect(() => {
+    const onKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey) {
+        return;
+      }
+      event.preventDefault();
+      setPaletteOpen((open) => {
+        if (open) return false;
+        // Don't stack the palette on top of another open dialog (drawer, preview…).
+        return !document.querySelector('[role="dialog"][aria-modal="true"]');
+      });
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   const pendingApprovals = deliverables.filter((d) => d.status === "Pending Review").length;
   const overdueInvoices = invoices.filter((i) => i.status === "Overdue").length;
@@ -82,10 +97,7 @@ export default function PortalShell({ onOpenCommandPalette }: PortalShellProps) 
     selectTab(portalTabs[next].id, true);
   };
 
-  const openSearch = () => {
-    if (onOpenCommandPalette) onOpenCommandPalette();
-    else showToast("Quick search is coming soon to this demo", "info");
-  };
+  const openSearch = () => setPaletteOpen(true);
 
   const view = viewTitles[activeTab];
 
@@ -153,7 +165,15 @@ export default function PortalShell({ onOpenCommandPalette }: PortalShellProps) 
               <span className={styles.phaseDot} aria-hidden="true" />
               Phase {currentPhase?.index ?? 3} · Active
             </span>
-            <button type="button" className={styles.searchTrigger} onClick={openSearch} aria-keyshortcuts="Meta+K Control+K">
+            <button
+              type="button"
+              className={styles.searchTrigger}
+              onClick={openSearch}
+              aria-label="Search / Jump (⌘K)"
+              aria-keyshortcuts="Meta+K Control+K"
+              aria-haspopup="dialog"
+              aria-expanded={paletteOpen}
+            >
               <SearchIcon size={15} />
               <span className={styles.searchLabel}>Search / Jump</span>
               <kbd className={styles.kbd}>⌘K</kbd>
@@ -185,6 +205,8 @@ export default function PortalShell({ onOpenCommandPalette }: PortalShellProps) 
           </section>
         ))}
       </div>
+
+      {paletteOpen ? <CommandPalette onClose={closePalette} /> : null}
 
       <div className={styles.toastRegion} role="status" aria-live="polite" aria-atomic="true">
         {toast ? (
