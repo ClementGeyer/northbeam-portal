@@ -80,7 +80,7 @@
   font-weight: 500;
   text-align: left;
   white-space: nowrap;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
 .tab:hover {
@@ -137,6 +137,7 @@
   color: var(--ink-muted);
   font-size: 13px;
   font-weight: 500;
+  transition: color 150ms ease;
 }
 
 .backLink:hover {
@@ -212,7 +213,7 @@
 
 .demoPill {
   background: var(--bg-subtle);
-  color: var(--ink-muted);
+  color: var(--ink-secondary);
   font-weight: 500;
 }
 
@@ -220,13 +221,14 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 8px 0 12px;
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-sm);
   background: var(--bg-page);
   color: var(--ink-muted);
   font-size: 13px;
+  transition: border-color 150ms ease, color 150ms ease;
 }
 
 .searchTrigger:hover {
@@ -278,7 +280,7 @@
   font-weight: 500;
   box-shadow: var(--shadow-modal);
   pointer-events: auto;
-  animation: toastIn 0.18s ease-out;
+  animation: toastIn 150ms ease;
 }
 
 .toastDot {
@@ -306,12 +308,14 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
+  margin: -6px -4px -6px 0;
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
   color: #CBD5E1;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
 .toastClose:hover {
@@ -380,7 +384,7 @@
   .backLink {
     order: 2;
     margin: -4px 0 0 -12px;
-    min-height: 36px;
+    min-height: 44px;
     align-self: flex-start;
   }
 

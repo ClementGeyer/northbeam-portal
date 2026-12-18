@@ -100,7 +100,7 @@
   border-right: 2px solid var(--ink-muted);
   border-bottom: 2px solid var(--ink-muted);
   transform: translateY(-2px) rotate(45deg);
-  transition: transform 0.15s ease;
+  transition: transform 150ms ease;
 }
 
 .faqItem[open] .faqChevron {
@@ -118,8 +118,16 @@
 }
 
 .faqLink {
+  position: relative;
   color: var(--accent-cobalt);
   font-weight: 600;
+}
+
+/* Inline link inside a sentence: expand the hit area to 44px without shifting the text. */
+.faqLink::after {
+  content: "";
+  position: absolute;
+  inset: -12px -4px;
 }
 
 .faqLink:hover {

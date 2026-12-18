@@ -27,7 +27,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 38px;
+  min-height: 44px;
   padding: 0 16px;
   border: 0;
   border-radius: 999px;
@@ -35,7 +35,7 @@
   color: var(--ink-secondary);
   font-size: 14px;
   font-weight: 600;
-  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
 }
 
 .toggleOption:hover {
@@ -82,7 +82,7 @@
   border-radius: var(--radius-lg);
   background: var(--bg-page);
   box-shadow: var(--shadow-card);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .card[data-recommended] {
@@ -219,7 +219,7 @@
   font-size: 15px;
   font-weight: 600;
   text-align: center;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 
 .primaryButton {
@@ -242,7 +242,7 @@
 }
 
 .ghostButton {
-  min-height: 40px;
+  min-height: 44px;
   background: transparent;
   color: var(--accent-cobalt);
 }
@@ -291,12 +291,12 @@
 }
 
 .trialActions .primaryButton {
-  min-height: 40px;
+  min-height: 44px;
   font-size: 14px;
 }
 
 .textButton {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 10px;
   border: 0;
   background: transparent;
@@ -379,13 +379,14 @@
 .stepButton {
   display: inline-grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: 0;
   background: transparent;
   color: var(--ink-secondary);
   font-size: 18px;
   line-height: 1;
+  transition: color 150ms ease;
 }
 
 .stepButton:hover:not(:disabled) {
@@ -408,7 +409,7 @@
 .range {
   --fill: 0%;
   width: 100%;
-  height: 24px;
+  height: 44px;
   margin: 0;
   background: transparent;
   cursor: pointer;
