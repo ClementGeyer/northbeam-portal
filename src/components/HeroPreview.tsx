@@ -49,11 +49,11 @@ const featuredDeliverable = deliverables[0];
 
 const invoiceStatusLabel: Record<InvoiceStatus, string> = {
   Paid: "Paid",
-  Due: "Pending",
+  Pending: "Pending",
   Overdue: "Overdue",
 };
 
-const invoiceSummary = (["Paid", "Due", "Overdue"] as const).map((status) => {
+const invoiceSummary = (["Paid", "Pending", "Overdue"] as const).map((status) => {
   const matching = invoices.filter((i) => i.status === status);
   return {
     status,
