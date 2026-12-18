@@ -1,0 +1,633 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------- Billing toggle ---------------- */
+
+.toggleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.toggle {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  background: var(--bg-subtle);
+}
+
+.toggleOption {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.toggleOption:hover {
+  color: var(--ink-primary);
+}
+
+.toggleOption[aria-pressed="true"] {
+  background: var(--bg-page);
+  color: var(--ink-primary);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+.saveTag {
+  padding: 1px 7px;
+  border: 1px solid var(--status-green-border);
+  border-radius: 999px;
+  background: var(--status-green-bg);
+  color: var(--status-green-text);
+  font-size: 12px;
+}
+
+.toggleNote {
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+/* ---------------- Tier cards ---------------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  background: var(--bg-page);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card[data-recommended] {
+  border-color: var(--accent-cobalt);
+  box-shadow: 0 0 0 1px var(--accent-cobalt), 0 12px 30px rgba(37, 99, 235, 0.12);
+}
+
+.cardTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 24px;
+}
+
+.popularTag,
+.recommendedTag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.popularTag {
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+}
+
+.recommendedTag {
+  background: var(--accent-cobalt);
+  color: #fff;
+}
+
+.cardTitle {
+  font-size: 22px;
+}
+
+.cardTagline {
+  color: var(--ink-secondary);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.priceRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 6px;
+  margin-top: 4px;
+}
+
+.price {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.priceUnit {
+  color: var(--ink-muted);
+  font-size: 15px;
+}
+
+.priceWas {
+  margin-left: 4px;
+  color: var(--ink-muted);
+  font-size: 15px;
+}
+
+.billedNote {
+  color: var(--ink-muted);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.allowances {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--border-hairline);
+  list-style: none;
+  font-size: 14px;
+}
+
+.allowances li {
+  display: flex;
+  gap: 10px;
+  color: var(--ink-primary);
+}
+
+.allowances li[data-included="false"] {
+  color: var(--ink-muted);
+}
+
+.allowanceMark {
+  flex: none;
+  width: 16px;
+  color: var(--status-green-text);
+  font-weight: 700;
+  text-align: center;
+}
+
+.allowances li[data-included="false"] .allowanceMark {
+  color: var(--ink-muted);
+}
+
+.overageNote {
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.cardActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.primaryButton,
+.secondaryButton,
+.ghostButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.primaryButton {
+  background: var(--accent-cobalt);
+  color: #fff;
+}
+
+.primaryButton:hover {
+  background: var(--accent-cobalt-hover);
+}
+
+.secondaryButton {
+  border-color: var(--border-strong);
+  background: var(--bg-page);
+  color: var(--ink-primary);
+}
+
+.secondaryButton:hover {
+  border-color: var(--ink-muted);
+}
+
+.ghostButton {
+  min-height: 40px;
+  background: transparent;
+  color: var(--accent-cobalt);
+}
+
+.ghostButton:hover {
+  color: var(--accent-cobalt-hover);
+  text-decoration: underline;
+}
+
+.trialConfirm {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--status-green-border);
+  border-radius: var(--radius-md);
+  background: var(--status-green-bg);
+}
+
+.trialConfirm:focus {
+  outline: none;
+}
+
+.trialConfirm:focus-visible {
+  outline: 2px solid var(--accent-cobalt);
+  outline-offset: 2px;
+}
+
+.trialTitle {
+  color: var(--status-green-text);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.trialText {
+  color: var(--ink-secondary);
+  font-size: 13px;
+}
+
+.trialActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.trialActions .primaryButton {
+  min-height: 40px;
+  font-size: 14px;
+}
+
+.textButton {
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.textButton:hover {
+  color: var(--ink-primary);
+}
+
+/* ---------------- Calculator ---------------- */
+
+.calculator {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  background: var(--bg-page);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  scroll-margin-top: 96px;
+}
+
+.calcInputs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 32px;
+}
+
+.calcEyebrow {
+  color: var(--accent-cobalt);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.calcTitle {
+  font-size: clamp(22px, 3vw, 28px);
+  letter-spacing: -0.02em;
+}
+
+.calcLead {
+  color: var(--ink-secondary);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.fieldHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fieldLabel {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas);
+}
+
+.stepButton {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.stepButton:hover:not(:disabled) {
+  color: var(--accent-cobalt);
+}
+
+.stepButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.stepValue {
+  min-width: 36px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.range {
+  --fill: 0%;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--accent-cobalt) 0 var(--fill),
+    var(--border-hairline) var(--fill) 100%
+  );
+}
+
+.range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border-hairline);
+}
+
+.range::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent-cobalt);
+}
+
+.range::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  border: 2px solid var(--accent-cobalt);
+  border-radius: 50%;
+  background: var(--bg-page);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--accent-cobalt);
+  border-radius: 50%;
+  background: var(--bg-page);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+}
+
+.range:focus-visible {
+  outline: 2px solid var(--accent-cobalt);
+  outline-offset: 4px;
+}
+
+.rangeScale {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ink-muted);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.calcOutput {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 32px;
+  border-left: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+}
+
+.recommendBadge {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent-cobalt);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.explanation {
+  color: var(--ink-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.totalBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.totalLabel {
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.total {
+  font-size: clamp(36px, 6vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.totalUnit {
+  margin-left: 4px;
+  color: var(--ink-muted);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.totalMeta {
+  color: var(--ink-muted);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.savings,
+.savingsHint {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+}
+
+.savings {
+  border: 1px solid var(--status-green-border);
+  background: var(--status-green-bg);
+  color: var(--status-green-text);
+}
+
+.savingsHint {
+  border: 1px dashed var(--border-strong);
+  color: var(--ink-secondary);
+}
+
+.breakdown {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.breakdown th,
+.breakdown td {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-hairline);
+  vertical-align: top;
+}
+
+.breakdown th {
+  font-weight: 500;
+  text-align: left;
+}
+
+.breakdown td {
+  padding-left: 12px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.breakdownDetail {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.breakdown tfoot th,
+.breakdown tfoot td {
+  border-bottom: 0;
+  font-weight: 700;
+}
+
+/* ---------------- Responsive ---------------- */
+
+@media (max-width: 960px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 560px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .calculator {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .calcOutput {
+    border-left: 0;
+    border-top: 1px solid var(--border-hairline);
+  }
+}
+
+@media (max-width: 480px) {
+  .toggle {
+    width: 100%;
+  }
+
+  .toggleOption {
+    flex: 1;
+    justify-content: center;
+    padding: 0 10px;
+  }
+
+  .card,
+  .calcInputs,
+  .calcOutput {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .toggleOption {
+    transition: none;
+  }
+}

@@ -20,6 +20,13 @@ export interface PricingTier {
     /** EUR per additional active client portal per month. */
     perPortal: number;
   };
+  /** Plain-English allowances shown on the tier card. */
+  allowances: {
+    customDomain: boolean;
+    whiteLabel: boolean;
+    approvalHistory: string;
+    invoiceLedger: string;
+  };
   features: string[];
   highlighted: boolean;
   cta: { label: string; href: string };
@@ -37,6 +44,12 @@ export const pricingTiers: PricingTier[] = [
     includedSeats: 2,
     includedPortals: 3,
     overage: { perSeat: 12, perPortal: 9 },
+    allowances: {
+      customDomain: false,
+      whiteLabel: false,
+      approvalHistory: "90-day approval history",
+      invoiceLedger: "Invoice ledger",
+    },
     features: [
       "Branded client portals",
       "Milestone timelines",
@@ -55,6 +68,12 @@ export const pricingTiers: PricingTier[] = [
     includedSeats: 8,
     includedPortals: 15,
     overage: { perSeat: 10, perPortal: 6 },
+    allowances: {
+      customDomain: true,
+      whiteLabel: true,
+      approvalHistory: "Unlimited approval history",
+      invoiceLedger: "Invoice ledger + overdue reminders",
+    },
     features: [
       "Everything in Studio",
       "Custom domain & white-label portals",
@@ -74,6 +93,12 @@ export const pricingTiers: PricingTier[] = [
     includedSeats: 25,
     includedPortals: 60,
     overage: { perSeat: 8, perPortal: 4 },
+    allowances: {
+      customDomain: true,
+      whiteLabel: true,
+      approvalHistory: "Unlimited history + audit log",
+      invoiceLedger: "Invoice ledger + CSV/API export",
+    },
     features: [
       "Everything in Agency",
       "SSO (SAML) & SCIM provisioning",
@@ -110,4 +135,52 @@ export function estimateMonthlyCost(
   const extraPortals = Math.max(0, portals - tier.includedPortals);
   const overage = extraSeats * tier.overage.perSeat + extraPortals * tier.overage.perPortal;
   return Math.round((getMonthlyEquivalent(tier, cycle) + overage) * 100) / 100;
+}
+
+/** Limits for the seat & active-client calculator. */
+export const calculatorLimits = {
+  seats: { min: 1, max: 25, default: 4 },
+  portals: { min: 1, max: 60, default: 12 },
+} as const;
+
+export interface CostBreakdown {
+  tier: PricingTier;
+  /** Base plan price per month for the selected billing cycle. */
+  base: number;
+  extraSeats: number;
+  extraPortals: number;
+  seatOverage: number;
+  portalOverage: number;
+  /** Total per month. */
+  total: number;
+}
+
+/** Itemised monthly cost of a tier for a given team size and client count. */
+export function getCostBreakdown(
+  tier: PricingTier,
+  cycle: BillingCycle,
+  seats: number,
+  portals: number,
+): CostBreakdown {
+  const extraSeats = Math.max(0, seats - tier.includedSeats);
+  const extraPortals = Math.max(0, portals - tier.includedPortals);
+  return {
+    tier,
+    base: getMonthlyEquivalent(tier, cycle),
+    extraSeats,
+    extraPortals,
+    seatOverage: extraSeats * tier.overage.perSeat,
+    portalOverage: extraPortals * tier.overage.perPortal,
+    total: estimateMonthlyCost(tier, cycle, seats, portals),
+  };
+}
+
+/**
+ * Recommends the cheapest tier for the given usage. On a tie, the higher
+ * tier wins since it includes more headroom and features at the same price.
+ */
+export function recommendTier(cycle: BillingCycle, seats: number, portals: number): CostBreakdown {
+  return pricingTiers
+    .map((tier) => getCostBreakdown(tier, cycle, seats, portals))
+    .reduce((best, current) => (current.total <= best.total ? current : best));
 }
