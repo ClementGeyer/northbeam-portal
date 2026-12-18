@@ -23,6 +23,8 @@ export interface Milestone {
   title: string;
   description: string;
   owner: string;
+  /** Short label for the deliverable this milestone produces. */
+  deliverable: string;
   /** ISO date (YYYY-MM-DD) */
   dueDate: string;
   completed: boolean;
@@ -76,7 +78,7 @@ export interface Deliverable {
   comments: Comment[];
 }
 
-export type InvoiceStatus = "Paid" | "Due" | "Overdue";
+export type InvoiceStatus = "Paid" | "Pending" | "Overdue";
 
 export interface LineItem {
   description: string;
@@ -202,6 +204,7 @@ export const milestones: Milestone[] = [
     title: "Stakeholder interviews & brand audit",
     description: "Six stakeholder interviews, competitor audit and current-site analytics review.",
     owner: "Inès Dubois",
+    deliverable: "Audit report",
     dueDate: "2026-09-25",
     completed: true,
     completedOn: "2026-09-24",
@@ -212,6 +215,7 @@ export const milestones: Milestone[] = [
     title: "Sitemap & content strategy sign-off",
     description: "Agreed information architecture, 14-page sitemap and content ownership matrix.",
     owner: "Inès Dubois",
+    deliverable: "Sitemap",
     dueDate: "2026-10-09",
     completed: true,
     completedOn: "2026-10-08",
@@ -222,6 +226,7 @@ export const milestones: Milestone[] = [
     title: "Brand guidelines & logo refinement",
     description: "Refined wordmark, colour system, photography direction and brand guidelines PDF.",
     owner: "Théo Martin",
+    deliverable: "Brand guidelines",
     dueDate: "2026-10-30",
     completed: true,
     completedOn: "2026-11-02",
@@ -232,6 +237,7 @@ export const milestones: Milestone[] = [
     title: "Design system tokens & type scale",
     description: "Colour, spacing and typography tokens exported for the build team.",
     owner: "Théo Martin",
+    deliverable: "Token set",
     dueDate: "2026-11-20",
     completed: true,
     completedOn: "2026-11-19",
@@ -242,6 +248,7 @@ export const milestones: Milestone[] = [
     title: "Homepage & case study templates",
     description: "Responsive homepage, case study index and detail templates in staging.",
     owner: "Sana Okafor",
+    deliverable: "Page templates",
     dueDate: "2026-12-22",
     completed: false,
   },
@@ -251,6 +258,7 @@ export const milestones: Milestone[] = [
     title: "CMS integration & content migration",
     description: "Headless CMS models, editor roles and migration of 38 legacy projects.",
     owner: "Sana Okafor",
+    deliverable: "CMS & content",
     dueDate: "2027-01-22",
     completed: false,
   },
@@ -260,6 +268,7 @@ export const milestones: Milestone[] = [
     title: "Accessibility QA, performance audit & launch",
     description: "WCAG 2.2 AA review, Core Web Vitals budget check, DNS cut-over and go-live.",
     owner: "Inès Dubois",
+    deliverable: "Launch checklist",
     dueDate: "2027-02-12",
     completed: false,
   },
@@ -524,7 +533,7 @@ export const invoices: Invoice[] = [
   buildInvoice({
     number: "INV-2026-042",
     title: "Web build — sprint 1",
-    status: "Due",
+    status: "Pending",
     issuedOn: "2026-12-05",
     dueDate: "2027-01-04",
     lineItems: [
@@ -536,7 +545,7 @@ export const invoices: Invoice[] = [
   buildInvoice({
     number: "INV-2026-043",
     title: "Web build — sprint 2 (deposit)",
-    status: "Due",
+    status: "Pending",
     issuedOn: "2026-12-16",
     dueDate: "2027-01-15",
     lineItems: [

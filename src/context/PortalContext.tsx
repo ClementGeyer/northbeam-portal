@@ -29,10 +29,9 @@ import {
 /* Types                                                              */
 /* ------------------------------------------------------------------ */
 
-export type PortalTab = "overview" | "timeline" | "approvals" | "invoices" | "files";
+export type PortalTab = "timeline" | "approvals" | "invoices" | "files";
 
 export const portalTabs: { id: PortalTab; label: string }[] = [
-  { id: "overview", label: "Overview" },
   { id: "timeline", label: "Timeline" },
   { id: "approvals", label: "Approvals" },
   { id: "invoices", label: "Invoices" },
@@ -81,7 +80,7 @@ export function createInitialPortalState(): PortalState {
     milestones: initialMilestones.map((m) => ({ ...m })),
     deliverables: initialDeliverables.map((d) => ({ ...d, comments: [...d.comments] })),
     invoices: initialInvoices.map((i) => ({ ...i })),
-    activeTab: "overview",
+    activeTab: "timeline",
     invoiceFilter: "All",
     fileFilter: "All",
     toast: null,
@@ -135,7 +134,7 @@ function portalReducer(state: PortalState, action: Action): PortalState {
       if (action.id !== undefined && state.toast.id !== action.id) return state;
       return { ...state, toast: null };
     case "reset":
-      return createInitialPortalState();
+      return { ...createInitialPortalState(), activeTab: state.activeTab };
     default:
       return state;
   }
